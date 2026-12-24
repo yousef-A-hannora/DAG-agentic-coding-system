@@ -1,9 +1,9 @@
 # DAG Coding Agent
 
-**Names:**
+**Team names:**
 1. Yousef Ahmed Hannora
 2. Marly medhat
-
+3. Shehab ahmed
 ## About the project
 
 You describe a program in one sentence, and a team of AI subagents builds it.
