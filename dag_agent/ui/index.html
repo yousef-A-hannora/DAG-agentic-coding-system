@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAG Coding Agent</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <circle cx="5" cy="6" r="2.6"/><circle cx="5" cy="18" r="2.6"/><circle cx="19" cy="12" r="2.6"/>
+        <path d="M7.4 7.2 16.6 11M7.4 16.8 16.6 13" fill="none" stroke-width="1.8"/>
+      </svg>
+      <span>DAG Coding Agent</span>
+    </div>
+    <div class="status-pills" id="status-pills"></div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <form id="run-form" class="card">
+        <h2>New run</h2>
+        <label for="request" class="label">What should the agent build?</label>
+        <textarea id="request" rows="5" required>Make a website with a UI, login/sign up, and an info page</textarea>
+        <div class="form-row">
+          <label class="toggle">
+            <input type="checkbox" id="plan-only">
+            <span>Plan only</span>
+          </label>
+          <label class="workers">
+            Workers
+            <select id="max-workers">
+              <option>1</option><option>2</option><option selected>3</option>
+              <option>4</option><option>5</option><option>6</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" id="start-button" class="primary">Start run</button>
+        <p class="form-message" id="form-message" role="alert"></p>
+      </form>
+
+      <section class="card runs-card">
+        <h2>Runs</h2>
+        <ul id="runs-list" class="runs-list"></ul>
+      </section>
+    </aside>
+
+    <main class="main" id="main">
+      <div class="empty-state" id="empty-state">
+        <h1>Plan, run and verify a team of subagents</h1>
+        <p>Describe what to build. The planner designs a DAG of tasks, each with its own subagent,
+           model and acceptance check. Tasks run in dependency order, are tested in a Docker sandbox,
+           and retry, escalate or get re-planned when they fail.</p>
+      </div>
+
+      <div id="run-view" hidden>
+        <section class="run-header">
+          <div>
+            <div class="run-id" id="run-id"></div>
+            <h1 id="run-request"></h1>
+          </div>
+          <div class="run-state">
+            <span class="badge" id="run-status"></span>
+            <span class="elapsed" id="run-elapsed"></span>
+          </div>
+        </section>
+
+        <section class="stats" id="stats"></section>
+        <p class="plan-summary" id="plan-summary"></p>
+
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="graph">Graph</button>
+          <button class="tab" data-tab="timeline">Timeline</button>
+          <button class="tab" data-tab="summary">Summary</button>
+          <button class="tab" data-tab="files">Files</button>
+          <button class="tab" data-tab="events">Events</button>
+        </nav>
+
+        <section class="tab-panel" id="panel-graph">
+          <div class="legend">
+            <span><i class="dot pending"></i>pending</span>
+            <span><i class="dot running"></i>running</span>
+            <span><i class="dot passed"></i>passed</span>
+            <span><i class="dot failed"></i>failed</span>
+            <span><i class="dot blocked"></i>blocked</span>
+          </div>
+          <div class="graph-scroll">
+            <div class="graph" id="graph">
+              <svg class="edges" id="edges"></svg>
+              <div class="levels" id="levels"></div>
+            </div>
+          </div>
+          <p class="hint" id="graph-hint">Waiting for the plan...</p>
+        </section>
+
+        <section class="tab-panel" id="panel-timeline" hidden>
+          <div id="timeline" class="timeline"></div>
+        </section>
+
+        <section class="tab-panel" id="panel-summary" hidden>
+          <div id="summary"></div>
+        </section>
+
+        <section class="tab-panel" id="panel-files" hidden>
+          <div class="files">
+            <ul id="file-list" class="file-list"></ul>
+            <div class="file-view">
+              <div class="file-name" id="file-name">Select a file</div>
+              <pre id="file-content"></pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="panel-events" hidden>
+          <ol id="event-list" class="event-list"></ol>
+        </section>
+      </div>
+    </main>
+
+    <aside class="drawer" id="drawer" hidden>
+      <button class="close" id="drawer-close" aria-label="Close">&times;</button>
+      <div id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

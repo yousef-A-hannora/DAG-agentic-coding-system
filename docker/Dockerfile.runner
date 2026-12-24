@@ -1,0 +1,8 @@
+# Sandbox for running generated tests: no network at run time (docker run --network none),
+# non-root user, only the packages the planner is told about.
+FROM python:3.12-slim
+RUN pip install --no-cache-dir "flask>=3,<4" "pytest>=8,<10"
+RUN useradd --create-home runner
+USER runner
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /work
